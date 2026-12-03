@@ -9,6 +9,8 @@
 // Por que reenviar? O carrinho para sozinho se ficar 500 ms sem receber nada.
 // =============================================================================
 
+import { lerEstado } from "./estado.js";
+
 const PORTA = 81;
 const REENVIO_MS = 100;
 const RECONEXAO_MS = 3000;
@@ -64,7 +66,7 @@ export function desconectar() {
   if (!ws) return;
 
   ws.onclose = null;   // fechamento pedido por nós: sem reconexão automática
-  enviar({ fd: 0, td: 0, fe: 0, te: 0 });
+  enviar({ ...lerEstado(), fd: 0, td: 0, fe: 0, te: 0 });   // para as rodas e mantém o servo
   ws.close();
   ws = null;
   aoMudarStatus(false);
@@ -73,7 +75,7 @@ export function desconectar() {
 // Envia o estado, se a conexão estiver aberta
 export function enviar(estado) {
   if (ws && ws.readyState === WebSocket.OPEN) {
-    ws.send(JSON.stringify(estado));   // ex: {"fd":1,"td":0,"fe":1,"te":0}
+    ws.send(JSON.stringify(estado));   // ex: {"fd":1,"td":0,"fe":1,"te":0,"ang":180}
   }
 }
 

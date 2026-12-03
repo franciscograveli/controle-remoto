@@ -5,7 +5,7 @@
 // Fica pressionado enquanto você segura e solta ao soltar.
 // =============================================================================
 
-import { pressionar, soltar, soltarTudo } from "./estado.js";
+import { pressionar, soltar, soltarTudo, definirAngulo } from "./estado.js";
 import { DIRECOES } from "./direcoes.js";
 
 const botoes = document.querySelectorAll("[data-direcao]");
@@ -15,6 +15,21 @@ export function iniciarBotoes() {
 
   // PARAR: solta tudo de uma vez
   document.getElementById("parar").addEventListener("click", soltarTudo);
+
+  iniciarServo();
+}
+
+// Servo: cada clique alterna entre 0° e 180° (o primeiro clique manda 0)
+function iniciarServo() {
+  const botao = document.getElementById("servo");
+  let proximo = 0;
+
+  botao.addEventListener("click", () => {
+    definirAngulo(proximo);
+    botao.textContent = `Servo: ${proximo}°`;
+    proximo = proximo === 0 ? 180 : 0;
+    botao.blur();   // o Espaço (PARAR) não deve acionar este botão sem querer
+  });
 }
 
 function configurarBotao(botao) {
